@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZIP SHOP - ROBUX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {margin:0;font-family:'Poppins',sans-serif;background:#0b0b0b;color:#fff}
+    header{background:linear-gradient(135deg,#2ecc71,#1abc9c);padding:60px 20px;text-align:center}
+    header h1{margin:0;font-size:3.5em;font-weight:800;color:#000}
+    header p{font-size:1.3em;font-weight:600;color:#111}
+    .hero img{max-width:260px;margin-top:20px}
+    main{padding:30px 20px;max-width:1200px;margin:auto}
+    h2{font-size:2em;font-weight:700;color:#2ecc71;text-align:center}
+    .productos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:25px}
+    .card{background:#121212;border:2px solid #2ecc71;border-radius:18px;padding:20px;text-align:center}
+    .card img{width:120px}
+    .card h3{color:#2ecc71}
+    .precio{font-weight:600}
+    .pago,.comprar,input{margin-top:10px;padding:10px;border-radius:8px;width:100%}
+    .comprar{background:#2ecc71;color:#000;font-weight:700;border:none;cursor:pointer}
+    footer{text-align:center;padding:20px;background:#000}
+  </style>
+</head>
+<body>
+<header>
+  <h1>ZIP SHOP</h1>
+  <p>Compra ROBUX fácil, rápido y seguro</p>
+  <div class="hero">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Robux_2019_Logo.svg" alt="Robux">
+  </div>
+</header>
+<main>
+  <section>
+    <h2>🧮 Calculadora de GAMEPASS</h2>
+    <p style="text-align:center">Si quieres recibir X Robux, Roblox cobra 30% de comisión.</p>
+    <div style="text-align:center">
+      <input type="number" id="robuxDeseados" placeholder="Robux a recibir">
+      <button class="comprar" onclick="calcularGamepass()">Realizar cuenta</button>
+      <p id="resultadoGamepass"></p>
+      <button id="publicarBtn" class="comprar" style="display:none" onclick="publicarGamepass()">Publicar mi Gamepass</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>🛒 Paquetes de ROBUX</h2>
+    <div class="productos">
+      <div class="card" data-usd="6.85">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Robux_2019_Logo.svg">
+        <h3>1000 ROBUX</h3>
+        <p class="precio">USD 6.85</p>
+        <p class="precio cop"></p>
+        <select class="pago">
+          <option value="">Método de pago</option>
+          <option>USDT</option>
+          <option>BTC</option>
+          <option>LTC</option>
+          <option>NEQUI</option>
+        </select>
+        <button class="comprar" onclick="comprar(this)">Comprar</button>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>© 2026 ZIP SHOP - ROBUX</p>
+</footer>
+<script>
+  const tasa = 4800;
+  const wallets = {
+    USDT: 'USDT (TRON)\nTJprwbCPpWdX5T6b2tsnjnTqF8vLaeGmhZ',
+    BTC: 'BTC\n1HtTm7WddTRvfGD5YhCzhx63DWUdLMcTLD',
+    LTC: 'LTC\nLS7REauYN8a5H4cVLUJeH8oUoeHreDX9Z2',
+    NEQUI: 'NEQUI\n3017030790\nSant Rodr'
+  };
+
+  document.querySelectorAll('.card').forEach(card=>{
+    const usd = Number(card.dataset.usd);
+    card.querySelector('.cop').innerText = 'COP ' + Math.round(usd*tasa).toLocaleString('es-CO');
+  });
+
+  function calcularGamepass(){
+    const d = Number(document.getElementById('robuxDeseados').value);
+    if(!d||d<=0){resultadoGamepass.innerText='Ingresa un valor válido';return}
+    const g = Math.ceil(d/0.7);
+    resultadoGamepass.innerText = `Para recibir ${d} ROBUX, crea un GAMEPASS de ${g} ROBUX.`;
+    publicarBtn.style.display='inline-block';
+  }
+
+  function comprar(btn){
+    const card = btn.parentElement;
+    const metodo = card.querySelector('.pago').value;
+    if(!metodo){alert('Selecciona un método de pago');return}
+    const producto = card.querySelector('h3').innerText;
+    const usd = card.dataset.usd;
+    const cop = Math.round(usd*tasa).toLocaleString('es-CO');
+    const msg = `ZIP SHOP\n${producto}\nUSD ${usd} / COP ${cop}\n\n${wallets[metodo]}\n\nEntrega por GAMEPASS. Tiempo estimado: 3 días o menos.`;
+    window.open(`https://wa.me/573208692707?text=${encodeURIComponent(msg)}`,'_blank');
+  }
+
+  function publicarGamepass(){
+    const msg = `ZIP SHOP\nYa realicé la cuenta del GAMEPASS.\n${resultadoGamepass.innerText}\n\nMi usuario de Roblox es:`;
+    window.open(`https://wa.me/573208692707?text=${encodeURIComponent(msg)}`,'_blank');
+  }
+</script>
+</body>
+</html>
